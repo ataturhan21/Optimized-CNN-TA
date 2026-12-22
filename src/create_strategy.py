@@ -191,8 +191,10 @@ def calculate_support_resistance(df, rolling_wave_length, num_clusters, area):
     max_waves.drop_duplicates("waves", inplace=True)
     min_waves.drop_duplicates("waves", inplace=True)
     #  Merge max and min waves
-    waves = pd.concat([max_waves, min_waves]).sort_index()
+    waves = pd.concat([max_waves, min_waves]).sort_index(kind="stable")
     waves = waves[waves[0] != waves[0].shift()].dropna()
+    # A day can hold both a high and a low; unique row numbers keep 1 level per cluster.
+    waves = waves.reset_index(drop=True)
     # Find Support/Resistance with clustering using the rolling stats
     # Create [x,y] array where y is always 1
     x = np.concatenate(

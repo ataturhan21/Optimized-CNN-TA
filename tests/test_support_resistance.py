@@ -38,6 +38,20 @@ class SupportResistanceTests(unittest.TestCase):
         self.assertGreater(resistances.max(), supports.min())
         pd.testing.assert_frame_equal(self.ohlcv, original)
 
+    def test_each_cluster_gives_1_level_when_a_day_is_both_high_and_low(self):
+        rng = np.random.default_rng(7)
+        close = 100 * np.exp(np.cumsum(rng.normal(0.0003, 0.012, 600)))
+        spread = close * rng.uniform(0.002, 0.015, 600)
+        prices = pd.DataFrame(
+            {"Open": close, "High": close + spread, "Low": close - spread, "Close": close},
+            index=pd.Index(pd.bdate_range("2020-01-01", periods=600), name="Date"),
+        )
+        calculate = strategy_function("calculate_support_resistance")
+        for area in ("support", "resistance"):
+            levels = calculate(prices.copy(), 20, 4, area)
+            self.assertEqual(len(levels), 4)
+            self.assertEqual(levels.nunique(), 4)
+
 
 if __name__ == "__main__":
     unittest.main()

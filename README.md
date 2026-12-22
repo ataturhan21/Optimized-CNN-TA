@@ -1,8 +1,18 @@
 # Optimized-CNN-TA
 
-A notebook-based research project comparing trading strategies built with technical analysis, machine learning, and deep learning.
+**Live demo:** <https://ataturhan21.github.io/Optimized-CNN-TA/> (a recorded run on made-up prices)
+
+A notebook-based research project for comparing trading strategies built with technical analysis, machine learning, and deep learning. No strategy is shown to be better than another: see [what is proven, and what is not](docs/what-is-proven.md).
 
 This is research and educational code, not financial advice.
+
+## Start with 1 command
+
+```bash
+./start.sh
+```
+
+It needs [uv](https://docs.astral.sh/uv/getting-started/installation/) and an internet connection for the packages. It runs the project's own label, feature, image-window, price-level, strategy and risk functions on made-up prices. It does not run the neural networks or the full backtest. On Windows, run it in Git Bash or WSL.
 
 ## Explore the project
 
@@ -12,6 +22,7 @@ This is research and educational code, not financial advice.
 | [Source modules](src/) | Data preparation, feature engineering, neural networks, strategies, and backtesting |
 | [Saved models](models/) | CNN, GRU, LSTM, and MLP model files |
 | [Research article](https://drive.google.com/file/d/1s4Az5HqdqpjbkPw00iGHiUh8bYuAJOHp/view?usp=share_link) | The accompanying write-up |
+| [Related paper](https://www.sciencedirect.com/science/article/pii/S1568494618302151) | A published article on the CNN-TA approach |
 
 Start with the notebook to inspect the experiments, then follow the source modules for implementation details.
 
